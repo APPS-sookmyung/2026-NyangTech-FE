@@ -85,7 +85,7 @@ struct SettingsView: View {
                 }
             }
             .padding(.horizontal, 24)
-            .padding(.bottom, 24)
+            .padding(.bottom, 110)
         }
         .background(Color.appBackground.ignoresSafeArea())
     }
