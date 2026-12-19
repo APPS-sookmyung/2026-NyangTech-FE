@@ -22,8 +22,8 @@ struct FriendHome {
 struct FriendHomeView: View {
     var friend: FriendHome = .sample
     var onTapGift: () -> Void = {}
-    var onTapCompare: () -> Void = {}
 
+    @State private var showsCompare = false
     @Environment(\.dismiss) private var dismiss
 
     var body: some View {
@@ -49,13 +49,16 @@ struct FriendHomeView: View {
 
                 infoCard
                     .padding(.top, 32)
-                    .padding(.bottom, 24)
+                    .padding(.bottom, 110)
             }
             .padding(.horizontal, 24)
         }
         .scrollIndicators(.hidden)
         .background(Color.appBackground.ignoresSafeArea())
         .toolbar(.hidden, for: .navigationBar)
+        .navigationDestination(isPresented: $showsCompare) {
+            FriendCompareView(friendName: friend.ownerName)
+        }
     }
 
     // MARK: - 뒤로가기 + "앱스 집사님의 홈"
@@ -103,7 +106,7 @@ struct FriendHomeView: View {
 
             HStack(spacing: 11) {
                 actionButton(icon: "icon_gift", title: "간식 선물하기", color: .happyYellow, action: onTapGift)
-                actionButton(icon: "icon_compare", title: "소비 비교하기", color: .lineGray, action: onTapCompare)
+                actionButton(icon: "icon_compare", title: "소비 비교하기", color: .lineGray, action: { showsCompare = true })
             }
             .padding(.top, 31)
         }
