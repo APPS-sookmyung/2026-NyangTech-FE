@@ -23,6 +23,16 @@ extension Color {
     static let settingsTitleText = Color(red: 0.10, green: 0.11, blue: 0.11)
     static let avatarPlaceholder = Color(red: 0.85, green: 0.85, blue: 0.85)
     static let settingsCardDivider = Color(red: 0.81, green: 0.77, blue: 0.77).opacity(0.1)
+
+    // Spending Screen Colors
+    static let spendingAccentYellow = Color(red: 1.0, green: 0.808, blue: 0.353)
+    static let spendingMutedText = Color(red: 0.616, green: 0.616, blue: 0.616)
+    static let spendingProgressTrack = Color(red: 0.827, green: 0.820, blue: 0.800)
+    static let spendingSubText = Color(red: 0.267, green: 0.267, blue: 0.267)
+    static let spendingPlaceholder = Color(red: 0.812, green: 0.769, blue: 0.773)
+
+    // Cat Management Screen Colors
+    static let catLocked = Color(red: 0.761, green: 0.753, blue: 0.725)
 }
 
 extension Color {

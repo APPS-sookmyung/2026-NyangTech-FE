@@ -1,0 +1,15 @@
+{
+  "images" : [
+    {
+      "filename" : "spending_icon_transport.svg",
+      "idiom" : "universal"
+    }
+  ],
+  "info" : {
+    "author" : "xcode",
+    "version" : 1
+  },
+  "properties" : {
+    "preserves-vector-representation" : true
+  }
+}
