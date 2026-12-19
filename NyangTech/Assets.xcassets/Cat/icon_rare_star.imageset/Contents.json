@@ -1,0 +1,12 @@
+{
+  "images" : [
+    { "filename" : "icon_rare_star.svg", "idiom" : "universal" }
+  ],
+  "info" : {
+    "author" : "xcode",
+    "version" : 1
+  },
+  "properties" : {
+    "preserves-vector-representation" : true
+  }
+}

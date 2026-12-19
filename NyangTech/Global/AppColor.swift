@@ -27,3 +27,10 @@ extension Color {
     static let goodGreen = Color(red: 0.44, green: 0.88, blue: 0.39)       // #6FE063
     static let warningRed = Color(red: 1.0, green: 0.26, blue: 0.26)       // #FF4343
 }
+
+extension Color {
+    // Cat Care Colors
+    static let softYellow = Color(red: 1.0, green: 0.94, blue: 0.70)       // #FFEFB3
+    static let lockedGray = Color(red: 0.76, green: 0.75, blue: 0.73)      // #C2C0B9
+    static let pillGray = Color(red: 0.93, green: 0.93, blue: 0.93)        // #EEEEEE
+}
