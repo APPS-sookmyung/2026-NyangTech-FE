@@ -2,6 +2,12 @@ import SwiftUI
 
 struct SettingsView: View {
     var body: some View {
+        NavigationStack {
+            settingsContent
+        }
+    }
+
+    private var settingsContent: some View {
         ScrollView {
             VStack(spacing: 0) {
                 // 상단 타이틀
@@ -53,7 +59,7 @@ struct SettingsView: View {
                     }
 
                     SettingsCategorySection(title: "Preference") {
-                        SettingsRow(iconName: "settings_icon_bell", iconWidth: 25, iconHeight: 20, title: "알림 설정", titleFontSize: 16)
+                        SettingsRow(iconName: "settings_icon_bell", iconWidth: 25, iconHeight: 20, title: "알림 설정", titleFontSize: 16, destination: AnyView(NotificationSettingsView()))
                         SettingsRow(iconName: "settings_icon_wallet", iconWidth: 23, iconHeight: 20, title: "예산 목표 설정", titleFontSize: 16)
                         SettingsRow(iconName: "settings_icon_lock", iconWidth: 23, iconHeight: 21, title: "보안 및 잠금", titleFontSize: 16, showDivider: false)
                     }
@@ -115,32 +121,24 @@ private struct SettingsRow: View {
     let title: String
     let titleFontSize: CGFloat
     var showDivider: Bool = true
+    var destination: AnyView? = nil
 
     var body: some View {
         VStack(spacing: 0) {
-            Button(action: {
-                // 설정 항목 이동 동작
-            }) {
-                HStack(spacing: 12) {
-                    Image(iconName)
-                        .resizable()
-                        .scaledToFit()
-                        .frame(width: iconWidth, height: iconHeight)
-
-                    Text(title)
-                        .font(.custom("Pretendard", size: titleFontSize))
-                        .foregroundColor(.settingsTitleText)
-
-                    Spacer()
-
-                    Image("settings_icon_chevron")
-                        .resizable()
-                        .scaledToFit()
-                        .frame(width: 7.4, height: 12)
+            Group {
+                if let destination {
+                    NavigationLink(destination: destination) {
+                        rowContent
+                    }
+                } else {
+                    Button(action: {
+                        // 설정 항목 이동 동작
+                    }) {
+                        rowContent
+                    }
                 }
-                .padding(.horizontal, 16)
-                .padding(.vertical, 16)
             }
+            .buttonStyle(.plain)
 
             if showDivider {
                 Rectangle()
@@ -148,6 +146,28 @@ private struct SettingsRow: View {
                     .frame(height: 1)
             }
         }
+    }
+
+    private var rowContent: some View {
+        HStack(spacing: 12) {
+            Image(iconName)
+                .resizable()
+                .scaledToFit()
+                .frame(width: iconWidth, height: iconHeight)
+
+            Text(title)
+                .font(.custom("Pretendard", size: titleFontSize))
+                .foregroundColor(.settingsTitleText)
+
+            Spacer()
+
+            Image("settings_icon_chevron")
+                .resizable()
+                .scaledToFit()
+                .frame(width: 7.4, height: 12)
+        }
+        .padding(.horizontal, 16)
+        .padding(.vertical, 16)
     }
 }
 

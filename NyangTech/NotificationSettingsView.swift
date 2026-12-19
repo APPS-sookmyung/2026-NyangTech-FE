@@ -35,7 +35,7 @@ struct NotificationSettingsView: View {
 
                     Spacer()
 
-                    NotificationToggle(isOn: $isReminderOn)
+                    NotificationToggle(label: "소비 기록 리마인더", isOn: $isReminderOn)
                 }
                 .padding(.horizontal, 16)
                 .frame(height: 77)
@@ -74,7 +74,7 @@ struct NotificationSettingsView: View {
 
                     Spacer()
 
-                    NotificationToggle(isOn: $isBudgetAlertOn)
+                    NotificationToggle(label: "예산 초과 알림", isOn: $isBudgetAlertOn)
                 }
                 .padding(.horizontal, 16)
                 .frame(height: 77)
@@ -101,6 +101,7 @@ private struct DashedLine: Shape {
 
 // 알림 on/off 토글 스위치
 private struct NotificationToggle: View {
+    let label: String
     @Binding var isOn: Bool
 
     var body: some View {
@@ -119,6 +120,9 @@ private struct NotificationToggle: View {
         }
         .buttonStyle(.plain)
         .animation(.easeInOut(duration: 0.15), value: isOn)
+        .accessibilityLabel(label)
+        .accessibilityValue(isOn ? "켜짐" : "꺼짐")
+        .accessibilityAddTraits(.isToggle)
     }
 }
 
