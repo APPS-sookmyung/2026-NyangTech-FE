@@ -54,7 +54,7 @@ struct SettingsView: View {
                 // Bento Settings Grid
                 VStack(spacing: 20) {
                     SettingsCategorySection(title: "Profile") {
-                        SettingsRow(iconName: "settings_icon_profile", iconWidth: 22, iconHeight: 21, title: "프로필 설정", titleFontSize: 15)
+                        SettingsRow(iconName: "settings_icon_profile", iconWidth: 22, iconHeight: 21, title: "프로필 설정", titleFontSize: 15, destination: AnyView(ProfileSettingsView()))
                         SettingsRow(iconName: "settings_icon_pet", iconWidth: 24, iconHeight: 20, title: "반려묘 정보 관리", titleFontSize: 15, showDivider: false)
                     }
 
