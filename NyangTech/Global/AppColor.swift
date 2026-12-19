@@ -24,3 +24,11 @@ extension Color {
     static let avatarPlaceholder = Color(red: 0.85, green: 0.85, blue: 0.85)
     static let settingsCardDivider = Color(red: 0.81, green: 0.77, blue: 0.77).opacity(0.1)
 }
+
+extension Color {
+    // Home Colors
+    static let lineGray = Color(red: 0.83, green: 0.82, blue: 0.80)        // #D3D1CC
+    static let happyYellow = Color(red: 1.0, green: 0.81, blue: 0.35)      // #FFCE5A
+    static let goodGreen = Color(red: 0.44, green: 0.88, blue: 0.39)       // #6FE063
+    static let warningRed = Color(red: 1.0, green: 0.26, blue: 0.26)       // #FF4343
+}

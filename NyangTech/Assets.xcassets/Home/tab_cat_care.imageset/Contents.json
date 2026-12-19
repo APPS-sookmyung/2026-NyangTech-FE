@@ -1,0 +1,12 @@
+{
+  "images" : [
+    { "filename" : "tab_cat_care.svg", "idiom" : "universal" }
+  ],
+  "info" : {
+    "author" : "xcode",
+    "version" : 1
+  },
+  "properties" : {
+    "preserves-vector-representation" : true
+  }
+}
