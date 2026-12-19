@@ -19,3 +19,11 @@ extension Color {
     static let googleButtonBg = Color(red: 0.95, green: 0.95, blue: 0.95)
     static let duplicateCheckBg = Color(red: 1.0, green: 0.94, blue: 0.70)
 }
+
+extension Color {
+    // Home Colors
+    static let lineGray = Color(red: 0.83, green: 0.82, blue: 0.80)        // #D3D1CC
+    static let happyYellow = Color(red: 1.0, green: 0.81, blue: 0.35)      // #FFCE5A
+    static let goodGreen = Color(red: 0.44, green: 0.88, blue: 0.39)       // #6FE063
+    static let warningRed = Color(red: 1.0, green: 0.26, blue: 0.26)       // #FF4343
+}
