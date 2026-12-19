@@ -17,9 +17,20 @@ enum HomeTab: CaseIterable {
         switch self {
         case .spending: return "tab_spending"
         case .catCare: return "tab_cat_care"
-        case .home: return "tab_home"
+        case .home: return "tab_home_inactive"
         case .friend: return "tab_friend"
         case .settings: return "tab_settings"
+        }
+    }
+
+    /// 선택된 탭에서 사용하는 흰색 강조 아이콘 (피그마의 active 상태 에셋)
+    var activeIconName: String {
+        switch self {
+        case .spending: return "tab_spending_active"
+        case .catCare: return "tab_cat_care_active"
+        case .home: return "tab_home"
+        case .friend: return "tab_friend_active"
+        case .settings: return "tab_settings_active"
         }
     }
 
@@ -41,11 +52,13 @@ struct HomeTabBar: View {
     var body: some View {
         HStack(spacing: 0) {
             ForEach(HomeTab.allCases, id: \.self) { tab in
+                let isSelected = tab == selectedTab
+
                 Button {
                     selectedTab = tab
                 } label: {
                     VStack(spacing: 4) {
-                        Image(tab.iconName)
+                        Image(isSelected ? tab.activeIconName : tab.iconName)
                             .resizable()
                             .frame(width: tab.iconSize.width, height: tab.iconSize.height)
                             .frame(height: 26, alignment: .bottom)

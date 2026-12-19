@@ -11,7 +11,7 @@ import SwiftUI
 struct NyangTechApp: App {
     var body: some Scene {
         WindowGroup {
-            ContentView()
+            MainTabView()
         }
     }
 }
