@@ -13,11 +13,12 @@ enum HomeTab: CaseIterable {
         }
     }
 
-    var iconName: String {
+    /// 선택 상태 아이콘(흰색)이 있는 탭은 선택 여부에 따라 아이콘을 바꾼다
+    func iconName(isSelected: Bool) -> String {
         switch self {
         case .spending: return "tab_spending"
-        case .catCare: return "tab_cat_care"
-        case .home: return "tab_home"
+        case .catCare: return isSelected ? "tab_cat_care_selected" : "tab_cat_care"
+        case .home: return isSelected ? "tab_home" : "tab_home_unselected"
         case .friend: return "tab_friend"
         case .settings: return "tab_settings"
         }
@@ -45,7 +46,7 @@ struct HomeTabBar: View {
                     selectedTab = tab
                 } label: {
                     VStack(spacing: 4) {
-                        Image(tab.iconName)
+                        Image(tab.iconName(isSelected: tab == selectedTab))
                             .resizable()
                             .frame(width: tab.iconSize.width, height: tab.iconSize.height)
                             .frame(height: 26, alignment: .bottom)

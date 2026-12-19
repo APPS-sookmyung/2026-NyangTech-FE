@@ -65,7 +65,6 @@ struct HomeSummary {
 
 struct HomeView: View {
     var summary: HomeSummary = .overspending
-    @State private var selectedTab: HomeTab = .home
 
     var body: some View {
         ScrollView {
@@ -94,10 +93,6 @@ struct HomeView: View {
             .padding(.horizontal, 24)
         }
         .scrollIndicators(.hidden)
-        .safeAreaInset(edge: .bottom) {
-            HomeTabBar(selectedTab: $selectedTab)
-                .padding(.horizontal, 24)
-        }
         .background(Color.appBackground.ignoresSafeArea())
     }
 
